@@ -23,7 +23,7 @@ Located at `src/shared/components/providers/ProtectedRoute.tsx`.
 
 **Logic:**
 
-- Reads `token` from cookies via `storage.ts`
+- Reads `isLoggedIn` from the Redux auth slice
 - Unauthenticated user on a protected route → redirect to `/login`
 - Authenticated user on an auth route (e.g., `/login`) → redirect to `/dashboard`
 - All other cases → render children
@@ -51,19 +51,19 @@ Located at `src/shared/components/providers/ProtectedRoute.tsx`.
 ## Axios Interceptor (`src/shared/lib/api/axios.ts`)
 
 ```
-Request → attach Bearer token from cookies
+Request → attach Bearer token from the auth slice
                           ↓
 Response 401 → queue pending requests (max 100)
                           ↓
               POST /auth/refresh with refreshToken
                           ↙          ↘
               Success               Failure
-         retry queued reqs     clear cookies + redirect /login
+         retry queued reqs     clear auth state + redirect /login
 ```
 
 **Key behaviors:**
 
-- Token read from cookies via `storage.ts` utilities
+- Token read from the Redux auth slice (`store.getState().auth.token`)
 - A single refresh request is made even if multiple 401s occur simultaneously (queue pattern)
 - On refresh success: all queued requests are retried with the new token
 - On refresh failure: `isLoggedIn` and both tokens are cleared, user sent to login
@@ -108,32 +108,16 @@ dispatch(clearAuth());
 
 ---
 
-## Storage Utilities (`src/shared/lib/utils/storage.ts`)
-
-Cookie helpers used by both the interceptor and auth slice:
-
-```typescript
-import { storage } from '@/shared/lib/utils/storage';
-
-storage.getToken(); // Read token cookie
-storage.setToken(token); // Write token cookie
-storage.clear(); // Remove all auth cookies
-```
-
-Cookie `secure` flag is set based on `NODE_ENV`.
-
----
-
 ## Login Flow (End-to-End)
 
 ```
 1. User submits login form (Formik + loginSchema)
 2. POST /auth/login via apiClient
-3. On success: dispatch setToken() → persist to cookies
+3. On success: dispatch setToken() → persisted by redux-persist (localStorage)
 4. navigate(ROUTES.DASHBOARD)
 
 ProtectedRoute redirects any visit to /login back to /dashboard
-once the token cookie is present.
+once `isLoggedIn` is true.
 ```
 
 ---

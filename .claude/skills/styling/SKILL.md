@@ -13,7 +13,7 @@ This project uses a **hybrid styling system**: Tailwind CSS v4 for utility class
 
 ---
 
-## CSS Custom Properties (`src/styles/globals.css`)
+## CSS Custom Properties (`src/index.css`)
 
 All theme tokens are defined as CSS variables. Dark mode is applied via the `.dark` class on `<html>`.
 
@@ -68,10 +68,10 @@ All theme tokens are defined as CSS variables. Dark mode is applied via the `.da
 
 ## Tailwind CSS v4
 
-Setup in `src/styles/globals.css`:
+Setup in `src/index.css`:
 
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme inline {
   /* Token overrides registered here */
@@ -82,10 +82,12 @@ Use standard Tailwind utility classes for layout and spacing. When referencing C
 
 ```html
 <!-- ✅ Tailwind v4 CSS variable syntax -->
-<div class="bg-(--color-bg-primary) text-(--color-text-primary) border-(--color-border)">
-
-<!-- ❌ Old bracket syntax (generates lint warnings) -->
-<div class="bg-[var(--color-bg-primary)]">
+<div
+  class="bg-(--color-bg-primary) text-(--color-text-primary) border-(--color-border)"
+>
+  <!-- ❌ Old bracket syntax (generates lint warnings) -->
+  <div class="bg-[var(--color-bg-primary)]"></div>
+</div>
 ```
 
 ---
@@ -100,25 +102,6 @@ Every component that needs custom styles gets a co-located `.module.scss` file.
 src/shared/components/ui/button/
 ├── button.tsx
 └── button.module.scss       ← co-located module
-```
-
-### Importing Globals
-
-```scss
-// At the top of any .module.scss file
-@use '@/shared/styles/globals' as *;
-// Or just:
-@use '@/shared/styles/_variables' as *;
-@use '@/shared/styles/_mixins' as *;
-```
-
-### Available SCSS Mixins (`src/shared/styles/_mixins.scss`)
-
-```scss
-@include flex-center;         // display:flex; align-items:center; justify-content:center
-@include flex-between;        // display:flex; align-items:center; justify-content:space-between
-@include text-truncate;       // overflow:hidden; white-space:nowrap; text-overflow:ellipsis
-@include custom-scrollbar;    // Styled scrollbar with theme colors
 ```
 
 ### Pattern for Component SCSS

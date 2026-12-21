@@ -9,7 +9,7 @@ description: Use when navigating programmatically, linking between pages, adding
 
 ## Rule: Never Hardcode Route Strings
 
-**CRITICAL:** Routes must never be written as string literals in components or pages. Always import from `ROUTES`.
+Routes must never be written as string literals in components or pages. Always import from `ROUTES`.
 
 ```typescript
 // ❌ NEVER
@@ -72,11 +72,14 @@ export const ROUTES = {
 ```tsx
 import { Settings } from '@/pages/dashboard/settings/settings';
 
-<Route path={ROUTES.SETTINGS} element={
-  <ProtectedRoute>
-    <Settings />
-  </ProtectedRoute>
-} />
+<Route
+  path={ROUTES.SETTINGS}
+  element={
+    <ProtectedRoute>
+      <Settings />
+    </ProtectedRoute>
+  }
+/>;
 ```
 
 4. Add to the correct route group array:
@@ -132,10 +135,10 @@ import { ProtectedRoute } from '@/shared/components/providers/ProtectedRoute';
 
 ## Why This Pattern?
 
-| Benefit | Explanation |
-|---|---|
-| Refactoring safety | Change a URL in one place — all usages update automatically |
-| Type safety | TypeScript catches `ROUTES.DASHBORD` (typo) at compile time |
-| IDE autocompletion | `ROUTES.` shows all valid routes |
-| Access control | `PROTECTED_ROUTES` array is the single source of truth for route protection |
-| No broken links | Impossible to have a mismatched path between navigation and the actual page |
+| Benefit            | Explanation                                                                 |
+| ------------------ | --------------------------------------------------------------------------- |
+| Refactoring safety | Change a URL in one place — all usages update automatically                 |
+| Type safety        | TypeScript catches `ROUTES.DASHBORD` (typo) at compile time                 |
+| IDE autocompletion | `ROUTES.` shows all valid routes                                            |
+| Access control     | `PROTECTED_ROUTES` array is the single source of truth for route protection |
+| No broken links    | Impossible to have a mismatched path between navigation and the actual page |

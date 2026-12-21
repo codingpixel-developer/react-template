@@ -21,10 +21,11 @@ import type { RootState, AppDispatch } from '@/shared/lib/store/store';
 ```
 
 **Persisted slices:**
-| Slice | Persisted fields |
-|---|---|
+
+| Slice  | Persisted fields                      |
+| ------ | ------------------------------------- |
 | `auth` | `isLoggedIn`, `token`, `refreshToken` |
-| `user` | `user` (full user object) |
+| `user` | `user` (full user object)             |
 
 ---
 
@@ -50,10 +51,7 @@ import {
 ### User Slice (`userSlice.ts`)
 
 ```typescript
-import {
-  setUser,
-  clearUser,
-} from '@/shared/lib/store/slices/userSlice';
+import { setUser, clearUser } from '@/shared/lib/store/slices/userSlice';
 
 // State shape
 {
@@ -113,13 +111,13 @@ export default yourSlice.reducer;
 
 ## Key Hooks Summary
 
-| Hook | Import | Purpose |
-|---|---|---|
-| `useAuth()` | `@/shared/lib/hooks/useAuth` | Auth state + login/logout |
-| `useTheme()` | `@/shared/lib/hooks/useTheme` | Theme toggle + current theme |
-| `useAppDispatch()` | `@/shared/lib/hooks/useRedux` | Typed Redux dispatch |
-| `useAppSelector()` | `@/shared/lib/hooks/useRedux` | Typed Redux selector |
-| `useToast()` | `@/shared/components/ui/toast/toast` | Toast notifications |
+| Hook               | Import                               | Purpose                      |
+| ------------------ | ------------------------------------ | ---------------------------- |
+| `useAuth()`        | `@/shared/lib/hooks/useAuth`         | Auth state + login/logout    |
+| `useTheme()`       | `@/shared/lib/hooks/useTheme`        | Theme toggle + current theme |
+| `useAppDispatch()` | `@/shared/lib/hooks/useRedux`        | Typed Redux dispatch         |
+| `useAppSelector()` | `@/shared/lib/hooks/useRedux`        | Typed Redux selector         |
+| `useToast()`       | `@/shared/components/ui/toast/toast` | Toast notifications          |
 
 ---
 
@@ -127,4 +125,4 @@ export default yourSlice.reducer;
 
 Wraps the entire app in `src/main.tsx`. No changes needed unless adding a new persist config.
 
-> redux-persist uses `localStorage` by default. Cookie-based auth tokens use `storage.ts` utilities instead (see `.claude/skills/auth/SKILL.md`).
+> redux-persist uses `localStorage`. The `auth` and `user` slices are persisted, so auth tokens live there too (see `.claude/skills/auth/SKILL.md`).

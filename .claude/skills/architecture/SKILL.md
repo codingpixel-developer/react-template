@@ -39,19 +39,17 @@ src/
 │   ├── components/
 │   │   ├── ui/                   # Reusable UI primitives
 │   │   ├── forms/                # Form-level components
-│   │   └── providers/            # StoreProvider, ThemeProvider, ToastProvider
+│   │   └── providers/            # ErrorBoundary, ProtectedRoute, StoreProvider, ThemeProvider
 │   └── lib/
 │       ├── api/                  # Axios instance + interceptors
 │       ├── config/               # routes.ts (ROUTES, PUBLIC_ROUTES, etc.)
-│       ├── hooks/                # useAuth, useTheme, useRedux, useToast
+│       ├── hooks/                # useAuth, useTheme, useRedux
 │       ├── store/                # Redux slices + store config
 │       ├── types/                # Global TypeScript types
 │       └── validations/          # Yup schemas
-├── styles/
-│   └── globals.css               # Tailwind + CSS custom properties
+├── index.css                     # Tailwind + CSS custom properties
 ├── App.tsx                       # Root app component with routing
-├── main.tsx                      # App entry point
-└── vite-env.d.ts                 # Vite environment types
+└── main.tsx                      # App entry point
 
 public/
 ├── icons/index.ts
@@ -74,9 +72,8 @@ The `@/*` alias maps to the **src folder**.
 @/shared/lib/config/routes   // Route configuration
 @/shared/lib/hooks/useAuth    // Auth hook
 @/shared/lib/store/store      // Redux store
-@/shared/lib/utils/storage    // Cookie utilities
-@/public/images              // Image asset exports
-@/public/icons               // Icon asset exports
+@/shared/assets/images       // Image asset exports
+@/shared/assets/icons        // Icon asset exports
 ```
 
 > Always use `@/shared/` prefix when importing from shared folders. Never use relative paths like `../../lib/`.
@@ -102,7 +99,6 @@ NODE_ENV=development
 ```
 
 - `VITE_API_BASE_URL` — used in `src/shared/lib/api/axios.ts`
-- `NODE_ENV` — affects cookie `secure` flag in `src/shared/lib/utils/storage.ts`
 
 > **Note:** Vite requires `VITE_` prefix for env vars exposed to the client.
 
