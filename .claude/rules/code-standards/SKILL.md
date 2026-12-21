@@ -9,7 +9,7 @@ description: Rules for component size, naming conventions, file structure, TypeS
 
 ## Rule 1: Component Size Limit (300–350 lines max)
 
-**CRITICAL:** A single component file must never exceed 300–350 lines of code.
+A single component file must never exceed 300–350 lines of code.
 
 If a component is growing beyond this limit, apply one or more of these strategies:
 
@@ -37,7 +37,7 @@ src/shared/components/forms/checkoutForm/
 
 ## Rule 2: Naming Conventions (camelCase)
 
-**CRITICAL:** All component folders and filenames must use **camelCase**.
+All component folders and filenames must use **camelCase**.
 
 ```
 // ✅ Correct — camelCase
@@ -132,7 +132,7 @@ className={`${styles.button} ${styles[`button--${variant}`]} ${disabled ? styles
 
 ## Rule 7: Function Size Limit (300–350 lines max)
 
-**CRITICAL:** A single function must never exceed **300–350 lines**. If a function is growing large — whether from `if/else`/conditional logic or just doing too much — split it into smaller, focused functions. Several small functions are always preferred over one large 350-line function.
+A single function must never exceed **300–350 lines**. If a function is growing large — whether from `if/else`/conditional logic or just doing too much — split it into smaller, focused functions. Several small functions are always preferred over one large 350-line function.
 
 ```typescript
 // ❌ One long function with branches

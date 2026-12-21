@@ -9,7 +9,7 @@ description: Rules for asset management — adding images, icons, and fonts. Nev
 
 ## Rule: All Assets Go Through `index.ts`
 
-**CRITICAL:** Never reference asset paths directly as strings in components. Every asset in `src/shared/assets/` must be exported from its folder's `index.ts` first.
+Never reference asset paths directly as strings in components. Every asset in `src/shared/assets/` must be exported from its folder's `index.ts` first.
 
 The `public/` folder is **only** for files served at the root URL (e.g. `favicon.ico`). Do not place app assets there.
 
